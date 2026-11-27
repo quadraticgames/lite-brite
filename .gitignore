@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# itch.io build output
+dist-itch
+*-itch.zip

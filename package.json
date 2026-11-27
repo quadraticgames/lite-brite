@@ -10,7 +10,8 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "start": "node server.js"
+    "start": "node server.js",
+    "build:itch": "vite build --mode itch --outDir dist-itch"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

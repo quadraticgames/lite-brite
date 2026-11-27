@@ -60,7 +60,7 @@ const Index: React.FC = () => {
                 <DialogDescription asChild>
                   <div className="mt-2 space-y-4 text-sm font-sans font-light">
                   <img
-                    src="/lovable-uploads/315b283c-8c23-45f9-afd8-94fefca84bae.png"
+                    src={`${import.meta.env.BASE_URL}lovable-uploads/315b283c-8c23-45f9-afd8-94fefca84bae.png`}
                     alt="The original 1960s LITE-BRITE box"
                     className="mx-auto mb-2 w-40 rounded-lg sm:float-left sm:mr-5 sm:mb-1 sm:mt-1"
                   />

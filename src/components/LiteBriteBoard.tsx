@@ -33,7 +33,7 @@ const LiteBriteBoard: React.FC<LiteBriteBoardProps> = () => {
     // Ensure this runs only on the client-side
     if (typeof window !== 'undefined') {
       // Path relative to the public folder
-      return new Audio('/click.wav'); 
+      return new Audio(`${import.meta.env.BASE_URL}click.wav`); 
     } 
     return null;
   }, []);

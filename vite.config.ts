@@ -5,6 +5,8 @@ import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
+  // The itch.io build is served from a subfolder inside an iframe, so it needs relative paths.
+  base: mode === "itch" ? "./" : "/",
   server: {
     host: "::",
     port: 8080,
