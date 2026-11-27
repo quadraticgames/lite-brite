@@ -38,12 +38,6 @@ const Index: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-900 py-8 px-4 flex flex-col items-center">
       <div className="w-full max-w-4xl flex flex-col items-center mb-0">
-        <img 
-          src="/lovable-uploads/315b283c-8c23-45f9-afd8-94fefca84bae.png" 
-          alt="Vintage light-peg toy box" 
-          className="max-w-xs w-3/5 mb-4 rounded-lg" 
-          style={{ width: '125px' }}
-        />
         <h1 className="text-4xl font-bold mb-2 text-white font-ribeye"> 
           {title.split('').map((letter, index) => (
             <span key={index} style={{ color: letterColors[index], transition: 'color 0.3s ease' }}>
@@ -62,15 +56,20 @@ const Index: React.FC = () => {
                 <DialogHeader>
                   <DialogTitle className="text-xl text-white">What is Brite-Lite?</DialogTitle>
                 </DialogHeader>
+                <img
+                  src="/lovable-uploads/315b283c-8c23-45f9-afd8-94fefca84bae.png"
+                  alt="The original 1960s LITE-BRITE box"
+                  className="mx-auto mt-2 w-40 rounded-lg"
+                />
                 <DialogDescription className="mt-4 space-y-4 text-sm font-sans font-light">
                   <p className="text-white">
-                    Brite-Lite is a digital take on the classic light-up peg toy, where you create glowing pictures using colorful plastic pegs. You press the pegs into a black screen, and when the light behind it turns on—boom!—your artwork lights up like a mini neon sign. You can make your own designs or use templates that show you where to put each color. It’s like painting with light, and the results are always awesome!
+                    Brite-Lite is a digital version of the classic light-up peg toy. On the real one, you push colored plastic pegs into a black screen, switch on the light behind it, and your picture glows like a little neon sign. You can draw your own designs or follow a template that shows where each color goes. Here you click instead of push, and no pegs end up under the couch.
                   </p>
                   <p className="text-white">
-                    Here’s a fun fact: Lite-Brite was first released way back in 1967 by Hasbro, and it’s still going strong today! It’s been in cartoons, movies, and even on Stranger Things. In fact, a giant Lite-Brite board was built in 2022 that set a Guinness World Record with over 600,000 pegs! So, whether you’re making a glowing unicorn, rocket ship, or pixelated emoji, Brite-Lite makes your imagination shine bright.
+                    The original Lite-Brite came out in 1967 from Hasbro, and you can still buy one today. It has shown up in cartoons, in movies and on Stranger Things. In 2022, a giant Lite-Brite board with more than 600,000 pegs set a Guinness World Record.
                   </p>
                   <p className="text-white">
-                    Want a blast from the past? <a href="https://youtu.be/fzGzu93yFKI?si=u4vn7oPyq3JeFv0U" target="_blank" rel="noopener noreferrer" className="text-blue-400 underline hover:text-blue-300 transition-colors">Check out this vintage Lite-Brite commercial from the 70s!</a> It's a real trip down memory lane - well, for me at least!
+                    Want a blast from the past? <a href="https://youtu.be/fzGzu93yFKI?si=u4vn7oPyq3JeFv0U" target="_blank" rel="noopener noreferrer" className="text-blue-400 underline hover:text-blue-300 transition-colors">Watch a vintage Lite-Brite commercial from the 70s.</a> For me, at least, it's a real trip down memory lane.
                   </p>
                   <p className="text-gray-400 text-xs">
                     Brite-Lite is an independent fan project by Quadratic Games. It is not affiliated with or endorsed by Hasbro, which owns the Lite-Brite trademark.
