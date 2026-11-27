@@ -5,19 +5,20 @@ import { cn } from '@/lib/utils';
 interface ColorPaletteProps {
   selectedColor: string;
   onSelectColor: (color: string) => void;
+  horizontal?: boolean;
 }
 
 const RAINBOW =
   'conic-gradient(#E63946, #F77F00, #FCCA46, #90BE6D, #43AA8B, #4D9DE0, #8338EC, #FF006E, #E63946)';
 
-const ColorPalette: React.FC<ColorPaletteProps> = ({ selectedColor, onSelectColor }) => {
+const ColorPalette: React.FC<ColorPaletteProps> = ({ selectedColor, onSelectColor, horizontal = false }) => {
   const [customColor, setCustomColor] = useState<string | null>(null);
   const isCustomSelected =
     !!customColor && selectedColor === customColor &&
     !PEG_COLORS.some(c => c.value.toLowerCase() === selectedColor.toLowerCase());
 
   return (
-    <div className="flex flex-col gap-2 items-center">
+    <div className={cn("flex gap-2 items-center", horizontal ? "flex-row" : "flex-col")}>
       {PEG_COLORS.map((color) => (
         <button
           key={color.name}

@@ -10,7 +10,23 @@ import { toPng } from 'html-to-image';
 
 interface LiteBriteBoardProps {}
 
+// Phones held upright: put colors and tools above/below the board instead of beside it.
+const PORTRAIT_QUERY = '(orientation: portrait)';
+function useIsPortrait() {
+  const [portrait, setPortrait] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(PORTRAIT_QUERY).matches
+  );
+  useEffect(() => {
+    const mq = window.matchMedia(PORTRAIT_QUERY);
+    const onChange = () => setPortrait(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  return portrait;
+}
+
 const LiteBriteBoard: React.FC<LiteBriteBoardProps> = () => {
+  const isPortrait = useIsPortrait();
   const rows = DEFAULT_GRID_SIZE.rows;
   const cols = DEFAULT_GRID_SIZE.cols;
 
@@ -309,15 +325,16 @@ const LiteBriteBoard: React.FC<LiteBriteBoardProps> = () => {
   }, [getStencilPattern]);
 
   return (
-    // Main container: Horizontal flex layout
-    <div className="flex justify-center items-start w-full max-w-5xl p-2 gap-2"> 
+    // Landscape: colors | board | tools side by side. Portrait: stacked.
+    <div className={isPortrait ? "flex flex-col items-center p-2 gap-4" : "flex justify-center items-start p-2 gap-2"}> 
 
-      {/* Left Column: Color Palette */}
-      <div className="flex flex-col items-center gap-2"> 
-        <span className="text-lg font-medium text-gray-300 mb-2">Colors</span>
+      {/* Color Palette (left column, or a row above the board in portrait) */}
+      <div className={isPortrait ? "flex flex-row items-center gap-3" : "flex flex-col items-center gap-2"}> 
+        <span className={isPortrait ? "sr-only" : "text-lg font-medium text-gray-300 mb-2"}>Colors</span>
         <ColorPalette 
           selectedColor={selectedColor} 
           onSelectColor={handleColorSelect} 
+          horizontal={isPortrait}
         />
       </div>
 
@@ -362,10 +379,10 @@ const LiteBriteBoard: React.FC<LiteBriteBoardProps> = () => {
         </div>
       </div>
 
-      {/* Right Column: Tools */}
+      {/* Tools (right column, or a row below the board in portrait) */}
       <div className="flex flex-col items-center gap-6"> 
         <div className="flex flex-col items-center gap-2">
-          <span className="text-lg font-medium text-gray-300 mb-2">Tools</span>
+          <span className={isPortrait ? "sr-only" : "text-lg font-medium text-gray-300 mb-2"}>Tools</span>
           <ToolBar 
             activeTool={activeTool} 
             onToolChange={handleToolChange} 
@@ -374,6 +391,7 @@ const LiteBriteBoard: React.FC<LiteBriteBoardProps> = () => {
             onUndo={handleUndo}
             onNewScene={handleNewScene}
             onExport={handleExport}
+            horizontal={isPortrait}
           />
         </div>
       </div>

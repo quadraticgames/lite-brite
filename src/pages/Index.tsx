@@ -14,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button"
 import Footer from '@/components/Footer';
 import FullscreenButton from '@/components/FullscreenButton';
+import FitToScreen from '@/components/FitToScreen';
 
 const Index: React.FC = () => {
   const title = "Brite-Lite!";
@@ -36,9 +37,11 @@ const Index: React.FC = () => {
   }, [title]); 
 
   return (
-    <div className="min-h-screen bg-gray-900 py-8 px-4 flex flex-col items-center">
+    <div className="min-h-screen bg-gray-900 px-4 flex flex-col items-center">
       <FullscreenButton />
-      <div className="w-full max-w-4xl flex flex-col items-center mb-0">
+      {/* Title + board scale together to fill the window (and fullscreen) */}
+      <FitToScreen>
+      <div className="flex flex-col items-center mb-0">
         <h1 className="text-4xl font-bold mb-2 text-white font-ribeye"> 
           {title.split('').map((letter, index) => (
             <span key={index} style={{ color: letterColors[index], transition: 'color 0.3s ease' }}>
@@ -89,6 +92,7 @@ const Index: React.FC = () => {
         </div>
       </div>
       <LiteBriteBoard />
+      </FitToScreen>
       <Footer />
     </div>
   );

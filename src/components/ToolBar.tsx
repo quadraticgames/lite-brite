@@ -14,9 +14,10 @@ interface ToolBarProps {
   onUndo: () => void;
   onNewScene: () => void;
   onExport: () => void;
+  horizontal?: boolean;
 }
 
-const ToolBar: React.FC<ToolBarProps> = ({ activeTool, onToolChange, onTextSubmit, onClear, onUndo, onNewScene, onExport }) => {
+const ToolBar: React.FC<ToolBarProps> = ({ activeTool, onToolChange, onTextSubmit, onClear, onUndo, onNewScene, onExport, horizontal = false }) => {
   const [text, setText] = useState('');
   const [open, setOpen] = useState(false);
   
@@ -29,7 +30,7 @@ const ToolBar: React.FC<ToolBarProps> = ({ activeTool, onToolChange, onTextSubmi
   };
 
   return (
-    <div className="flex flex-col gap-2"> 
+    <div className={cn("flex gap-2", horizontal ? "flex-row" : "flex-col")}> 
       <Button
         size="icon"
         className={cn(
