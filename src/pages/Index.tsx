@@ -54,16 +54,17 @@ const Index: React.FC = () => {
               <DialogTrigger asChild>
                 <span className="text-blue-400 underline cursor-pointer hover:text-blue-300 transition-colors">Click here to learn more about this famous toy.</span>
               </DialogTrigger>
-              <DialogContent className="sm:max-w-[525px] bg-gray-800 border-gray-700 text-gray-200">
+              <DialogContent className="sm:max-w-3xl bg-gray-800 border-gray-700 text-gray-200">
                 <DialogHeader>
                   <DialogTitle className="text-xl text-white">What is Brite-Lite?</DialogTitle>
                 </DialogHeader>
-                <img
-                  src="/lovable-uploads/315b283c-8c23-45f9-afd8-94fefca84bae.png"
-                  alt="The original 1960s LITE-BRITE box"
-                  className="mx-auto mt-2 w-40 rounded-lg"
-                />
-                <DialogDescription className="mt-4 space-y-4 text-sm font-sans font-light">
+                <DialogDescription asChild>
+                  <div className="mt-2 space-y-4 text-sm font-sans font-light">
+                  <img
+                    src="/lovable-uploads/315b283c-8c23-45f9-afd8-94fefca84bae.png"
+                    alt="The original 1960s LITE-BRITE box"
+                    className="mx-auto mb-2 w-40 rounded-lg sm:float-left sm:mr-5 sm:mb-1 sm:mt-1"
+                  />
                   <p className="text-white">
                     Brite-Lite is a digital version of the classic light-up peg toy. On the real one, you push colored plastic pegs into a black screen, switch on the light behind it, and your picture glows like a little neon sign. You can draw your own designs or follow a template that shows where each color goes. Here you click instead of push, and no pegs end up under the couch.
                   </p>
@@ -73,9 +74,10 @@ const Index: React.FC = () => {
                   <p className="text-white">
                     Want a blast from the past? <a href="https://youtu.be/fzGzu93yFKI?si=u4vn7oPyq3JeFv0U" target="_blank" rel="noopener noreferrer" className="text-blue-400 underline hover:text-blue-300 transition-colors">Watch a vintage Lite-Brite commercial from the 70s.</a> For me, at least, it's a real trip down memory lane.
                   </p>
-                  <p className="text-gray-400 text-xs">
+                  <p className="text-gray-400 text-xs clear-both">
                     Brite-Lite is an independent fan project by Quadratic Games. It is not affiliated with or endorsed by Hasbro, which owns the Lite-Brite trademark.
                   </p>
+                  </div>
                 </DialogDescription>
                 <DialogFooter className="mt-6">
                   <DialogClose asChild>
