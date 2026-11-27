@@ -30,6 +30,10 @@ const Peg: React.FC<PegProps> = ({
       )}
       style={{ 
         backgroundColor: isActive ? color : undefined,
+        // Custom colors have no preset glow class, so glow inline (70% alpha).
+        boxShadow: isActive && !glowClass && /^#[0-9a-f]{6}$/i.test(color)
+          ? `0 0 10px 2px ${color}b3`
+          : undefined,
       }}
       data-peg=""
       data-row={row}

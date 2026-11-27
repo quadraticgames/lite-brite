@@ -17,8 +17,7 @@ import FullscreenButton from '@/components/FullscreenButton';
 
 const Index: React.FC = () => {
   const title = "Brite-Lite!";
-  // Filter out black color for title animation
-  const nonBlackColors = PEG_COLORS.filter(color => color.name !== 'black');
+  const nonBlackColors = PEG_COLORS;
 
   const [letterColors, setLetterColors] = useState<string[]>(() => 
     // Use nonBlackColors for initial state as well

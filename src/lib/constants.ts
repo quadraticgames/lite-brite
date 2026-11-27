@@ -1,6 +1,5 @@
 export const PEG_COLORS = [
   { name: 'white', value: '#c5c5c5', tailwindClass: 'bg-litebrite-white', glowClass: 'shadow-glow-white' }, 
-  { name: 'black', value: '#000000', tailwindClass: 'bg-litebrite-black', glowClass: 'shadow-glow-black' },
   { name: 'crimson-red', value: '#E63946', tailwindClass: 'bg-litebrite-crimson-red', glowClass: 'shadow-glow-crimson-red' },
   { name: 'deep-orange', value: '#F77F00', tailwindClass: 'bg-litebrite-deep-orange', glowClass: 'shadow-glow-deep-orange' },
   { name: 'gold-yellow', value: '#FCCA46', tailwindClass: 'bg-litebrite-gold-yellow', glowClass: 'shadow-glow-gold-yellow' },
