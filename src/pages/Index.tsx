@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import Footer from '@/components/Footer';
+import FullscreenButton from '@/components/FullscreenButton';
 
 const Index: React.FC = () => {
   const title = "Brite-Lite!";
@@ -37,6 +38,7 @@ const Index: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-900 py-8 px-4 flex flex-col items-center">
+      <FullscreenButton />
       <div className="w-full max-w-4xl flex flex-col items-center mb-0">
         <h1 className="text-4xl font-bold mb-2 text-white font-ribeye"> 
           {title.split('').map((letter, index) => (
@@ -50,7 +52,7 @@ const Index: React.FC = () => {
             Click or tap a peg to light it up, and click a lit peg again to turn it off. Hold and drag to paint lots of pegs at once! Use the text tool to easily generate glowing text!{' '}
             <Dialog>
               <DialogTrigger asChild>
-                <span className="text-blue-400 underline cursor-pointer hover:text-blue-300 transition-colors">Click here to learn more about Brite-Lite!</span>
+                <span className="text-blue-400 underline cursor-pointer hover:text-blue-300 transition-colors">Click here to learn more about this famous toy.</span>
               </DialogTrigger>
               <DialogContent className="sm:max-w-[525px] bg-gray-800 border-gray-700 text-gray-200">
                 <DialogHeader>
@@ -66,7 +68,7 @@ const Index: React.FC = () => {
                     Brite-Lite is a digital version of the classic light-up peg toy. On the real one, you push colored plastic pegs into a black screen, switch on the light behind it, and your picture glows like a little neon sign. You can draw your own designs or follow a template that shows where each color goes. Here you click instead of push, and no pegs end up under the couch.
                   </p>
                   <p className="text-white">
-                    The original Lite-Brite came out in 1967 from Hasbro, and you can still buy one today. It has shown up in cartoons, in movies and on Stranger Things. In 2022, a giant Lite-Brite board with more than 600,000 pegs set a Guinness World Record.
+                    The original Lite-Brite came out in 1967 from Hasbro, and you can still buy one today. It has shown up in cartoons, in movies and on the popular television show <em>Stranger Things</em>. In 2022, a giant Lite-Brite board with more than 600,000 pegs set a Guinness World Record.
                   </p>
                   <p className="text-white">
                     Want a blast from the past? <a href="https://youtu.be/fzGzu93yFKI?si=u4vn7oPyq3JeFv0U" target="_blank" rel="noopener noreferrer" className="text-blue-400 underline hover:text-blue-300 transition-colors">Watch a vintage Lite-Brite commercial from the 70s.</a> For me, at least, it's a real trip down memory lane.

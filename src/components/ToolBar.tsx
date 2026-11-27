@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
-import { Brush, Eraser, TextCursor, Undo, FilePlus, Download, Expand, Minimize2 } from 'lucide-react';
+import { Brush, Eraser, TextCursor, Undo, FilePlus, Download } from 'lucide-react';
 import { TOOLS } from '@/lib/constants';
 
 interface ToolBarProps {
@@ -19,7 +19,6 @@ interface ToolBarProps {
 const ToolBar: React.FC<ToolBarProps> = ({ activeTool, onToolChange, onTextSubmit, onClear, onUndo, onNewScene, onExport }) => {
   const [text, setText] = useState('');
   const [open, setOpen] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
   
   const handleTextSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,27 +27,6 @@ const ToolBar: React.FC<ToolBarProps> = ({ activeTool, onToolChange, onTextSubmi
       setOpen(false);
     }
   };
-
-  const handleToggleFullscreen = useCallback(() => {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen();
-    } else {
-      if (document.exitFullscreen) {
-        document.exitFullscreen();
-      }
-    }
-  }, []);
-
-  useEffect(() => {
-    const handleFullscreenChange = () => {
-      setIsFullscreen(!!document.fullscreenElement);
-    };
-
-    document.addEventListener('fullscreenchange', handleFullscreenChange);
-    return () => {
-      document.removeEventListener('fullscreenchange', handleFullscreenChange);
-    };
-  }, []);
 
   return (
     <div className="flex flex-col gap-2"> 
@@ -137,15 +115,6 @@ const ToolBar: React.FC<ToolBarProps> = ({ activeTool, onToolChange, onTextSubmi
         title="Export as PNG"
       >
         <Download className="h-5 w-5" />
-      </Button>
-
-      <Button
-        size="icon"
-        className="bg-gray-700 text-gray-400 hover:bg-gray-600 transition-all rounded-md"
-        onClick={handleToggleFullscreen}
-        title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
-      >
-        {isFullscreen ? <Minimize2 className="h-5 w-5" /> : <Expand className="h-5 w-5" />}
       </Button>
     </div>
   );
