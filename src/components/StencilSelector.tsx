@@ -19,7 +19,6 @@ const StencilSelector: React.FC<StencilSelectorProps> = ({
     'robot': <Bot className="h-5 w-5" />,
     'house': <Home className="h-5 w-5" />,
     'sailboat': <Sailboat className="h-5 w-5" />,
-    'gameu': <span className="h-5 w-5 flex items-center justify-center font-bold text-lg">G</span>,
   };
 
   return (

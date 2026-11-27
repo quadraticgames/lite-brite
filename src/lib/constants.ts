@@ -136,15 +136,4 @@ export const STENCILS = [
         "                               "
       ],
     },
-    {
-      id: 'gameu',
-      name: 'GAMEU!',
-      data: [
-      "XXXX  XX  XXXXX XXXX X  X X ",
-      "X    X  X X X X X    X  X X ",
-      "X XX X  X X X X XXX  X  X X ",
-      "X  X XXXX X X X X    X  X   ",
-      "XXXX X  X X X X XXXX XXXX X "
-    ],
-  },
 ];
