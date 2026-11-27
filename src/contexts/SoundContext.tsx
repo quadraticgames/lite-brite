@@ -15,7 +15,7 @@ export const SoundProvider: React.FC<SoundProviderProps> = ({ children }) => {
     // Ensure this runs only on the client-side
     if (typeof window !== 'undefined') {
       // Path relative to the public folder
-      return new Audio('/ui.wav'); 
+      return new Audio('/UI.wav'); 
     } 
     return null;
   }, []);

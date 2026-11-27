@@ -53,7 +53,7 @@ const Index: React.FC = () => {
         </h1>
         <div className="text-center text-gray-400 text-sm mb-0 max-w-2xl mx-auto">
           <p className="text-white font-sans font-light">
-            Click on pegs to add or remove colored lights, or hold and drag to paint multiple pegs at once! Use the text tool to easily generate glowing text!{' '}
+            Click or tap a peg to light it up, and click a lit peg again to turn it off. Hold and drag to paint lots of pegs at once! Use the text tool to easily generate glowing text!{' '}
             <Dialog>
               <DialogTrigger asChild>
                 <span className="text-blue-400 underline cursor-pointer hover:text-blue-300 transition-colors">Click here to learn more about Lite-Brite!</span>

@@ -52,15 +52,27 @@ const LiteBriteBoard: React.FC<LiteBriteBoardProps> = () => {
 
   // ** NEW Callback to play Color Selection Sound **
   const handleColorSelect = useCallback((color: string) => {
-    setSelectedColor(color); // Then update the state
+    setSelectedColor(color);
+    setActiveTool(TOOLS.PAINT); // Picking a color means you want to paint
   }, []);
 
-  // Save current state to history before making changes
+  const MAX_HISTORY = 50;
+
+  // Keep a ref to the latest grid so pointer handlers and stroke-end logic
+  // can read it without stale closures.
+  const latestGridRef = useRef(grid);
+  useEffect(() => {
+    latestGridRef.current = grid;
+  }, [grid]);
+
+  const pushHistory = useCallback((snapshot: string[][]) => {
+    setHistory(prev => [...prev.slice(-(MAX_HISTORY - 1)), snapshot]);
+  }, []);
+
+  // Save current state to history before making a one-shot change (text, clear)
   const saveToHistory = useCallback(() => {
-    // Create a deep copy of the current grid
-    const currentGridCopy = grid.map(row => [...row]);
-    setHistory(prev => [...prev, currentGridCopy]);
-  }, [grid, setHistory]);
+    pushHistory(latestGridRef.current);
+  }, [pushHistory]);
 
   // Handle undo
   const handleUndo = useCallback(() => {
@@ -72,83 +84,92 @@ const LiteBriteBoard: React.FC<LiteBriteBoardProps> = () => {
     } else {
       toast.info("Nothing to undo");
     }
-  }, [history, toast]);
+  }, [history]);
 
-  // Handle mouse down for initial click/drag start
-  const handleMouseDown = useCallback((row: number, col: number) => {
-    saveToHistory();
-    setIsPainting(true);
+  // ** Stroke handling (mouse, touch and pen via Pointer Events) **
+  // A stroke is one press-drag-release. Its mode is decided on press:
+  // eraser tool, or pressing a peg that already has the selected color, erases;
+  // otherwise it paints. One stroke = one undo step.
+  const strokeRef = useRef<{
+    mode: 'paint' | 'erase';
+    snapshot: string[][];
+    lastCell: string | null;
+  } | null>(null);
 
+  const applyToCell = useCallback((row: number, col: number) => {
+    const stroke = strokeRef.current;
+    if (!stroke) return;
+    const key = `${row}-${col}`;
+    if (stroke.lastCell === key) return;
+    stroke.lastCell = key;
+
+    const newColor = stroke.mode === 'erase' ? EMPTY_COLOR : selectedColor;
     setGrid(prevGrid => {
-      if (!prevGrid || !prevGrid[row]) {
-        console.error("Grid or row is undefined in handleMouseDown");
-        return prevGrid;
-      }
-
-      const newGrid = prevGrid.map(r => [...r]); // Create a new grid copy
-      const currentColor = newGrid[row][col];
-      let newColor = currentColor;
-
-      if (activeTool === TOOLS.PAINT) {
-        newColor = selectedColor;
-      } else if (activeTool === TOOLS.ERASER) {
-        newColor = EMPTY_COLOR;
-      }
-
-      if (newColor !== currentColor) {
-        playClickSound();
-        newGrid[row][col] = newColor;
-        return newGrid;
-      }
-      return prevGrid; // No change, return previous grid
+      if (!prevGrid[row] || prevGrid[row][col] === newColor) return prevGrid;
+      const newGrid = prevGrid.map(r => [...r]);
+      newGrid[row][col] = newColor;
+      return newGrid;
     });
-  }, [activeTool, selectedColor, saveToHistory, playClickSound, setGrid, setIsPainting]);
-
-  // Handle mouse enter for drag painting (apply color directly, no toggle)
-  const handleMouseEnter = useCallback((row: number, col: number) => {
-    if (isPainting) {
-      setGrid(prevGrid => {
-        if (!prevGrid || !prevGrid[row]) return prevGrid;
-
-        const newGrid = prevGrid.map(r => [...r]); // Create a new grid copy
-        const currentColor = newGrid[row][col];
-        let newColor = currentColor;
-
-        if (activeTool === TOOLS.PAINT) {
-          newColor = selectedColor;
-        } else if (activeTool === TOOLS.ERASER) {
-          newColor = EMPTY_COLOR;
-        }
-
-        if (newColor !== currentColor) {
-          playClickSound();
-          newGrid[row][col] = newColor;
-          return newGrid;
-        }
-        return prevGrid; // No change
-      });
+    if (latestGridRef.current[row]?.[col] !== newColor) {
+      playClickSound();
     }
-  }, [isPainting, activeTool, selectedColor, playClickSound, setGrid]);
+  }, [selectedColor, playClickSound]);
 
-  const handleMouseUp = useCallback(() => {
-    if (isPainting) { // Only reset if we were actually painting
-        setIsPainting(false);
-    }
-  }, [isPainting]);
+  // Find the peg under a screen point (works for touch, where the pointer
+  // stays captured by the element the finger first touched).
+  const pegAt = (x: number, y: number): [number, number] | null => {
+    const el = document.elementFromPoint(x, y) as HTMLElement | null;
+    const pegEl = el?.closest('[data-peg]') as HTMLElement | null;
+    if (!pegEl || !gridRef.current?.contains(pegEl)) return null;
+    return [Number(pegEl.dataset.row), Number(pegEl.dataset.col)];
+  };
 
-  // Add global mouse up handler
+  const handlePointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return; // left click / primary touch only
+    const cell = pegAt(e.clientX, e.clientY);
+    if (!cell) return;
+    e.preventDefault();
+    const [row, col] = cell;
+    const current = latestGridRef.current[row][col];
+    const erase =
+      activeTool === TOOLS.ERASER ||
+      (activeTool === TOOLS.PAINT && current === selectedColor);
+    strokeRef.current = {
+      mode: erase ? 'erase' : 'paint',
+      snapshot: latestGridRef.current,
+      lastCell: null,
+    };
+    setIsPainting(true);
+    applyToCell(row, col);
+  }, [activeTool, selectedColor, applyToCell]);
+
+  const handlePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    if (!strokeRef.current) return;
+    const cell = pegAt(e.clientX, e.clientY);
+    if (cell) applyToCell(cell[0], cell[1]);
+  }, [applyToCell]);
+
+  // End the stroke anywhere on the page (or if the browser cancels it).
   useEffect(() => {
-    const handleGlobalMouseUp = () => {
-        if (isPainting) {
-            setIsPainting(false);
+    const endStroke = () => {
+      const stroke = strokeRef.current;
+      if (!stroke) return;
+      strokeRef.current = null;
+      setIsPainting(false);
+      // Wait for the last setGrid to land, then record undo only if something changed.
+      requestAnimationFrame(() => {
+        if (latestGridRef.current !== stroke.snapshot) {
+          pushHistory(stroke.snapshot);
         }
+      });
     };
-    // Use the captured event on window to handle mouseup outside the grid
-    window.addEventListener('mouseup', handleGlobalMouseUp);
+    window.addEventListener('pointerup', endStroke);
+    window.addEventListener('pointercancel', endStroke);
     return () => {
-      window.removeEventListener('mouseup', handleGlobalMouseUp);
+      window.removeEventListener('pointerup', endStroke);
+      window.removeEventListener('pointercancel', endStroke);
     };
-  }, [isPainting]);
+  }, [pushHistory]);
 
   // Handle text submission
   const handleTextSubmit = (text: string) => {
@@ -244,7 +265,6 @@ const LiteBriteBoard: React.FC<LiteBriteBoardProps> = () => {
 
   // ** NEW Tool Change Handler (combines sound and state update) **
   const handleToolChange = useCallback((tool: string) => {
-    console.log("handleToolChange called for tool:", tool); // Added log
     setActiveTool(tool); // Then update the state
   }, []);
 
@@ -309,8 +329,12 @@ const LiteBriteBoard: React.FC<LiteBriteBoardProps> = () => {
             className="grid gap-1 bg-black p-4 rounded-lg shadow-lg border border-gray-700"
             style={{
               gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-              userSelect: 'none' // Prevent text selection during drag
+              userSelect: 'none', // Prevent text selection during drag
+              touchAction: 'none', // Let fingers draw instead of scrolling the page
+              cursor: activeTool === TOOLS.ERASER ? 'cell' : undefined,
             }}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
           >
             {grid.map((row, rowIndex) =>
               row.map((pegColor, colIndex) => (
@@ -321,8 +345,6 @@ const LiteBriteBoard: React.FC<LiteBriteBoardProps> = () => {
                   row={rowIndex}
                   col={colIndex}
                   glowClass={getGlowClass(pegColor)}
-                  onMouseDown={() => handleMouseDown(rowIndex, colIndex)}
-                  onMouseEnter={() => handleMouseEnter(rowIndex, colIndex)}
                   isStencil={isPegInStencilPattern(rowIndex, colIndex)}
                 />
               ))

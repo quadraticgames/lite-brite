@@ -8,8 +8,6 @@ interface PegProps {
   row: number;
   col: number;
   glowClass?: string;
-  onMouseDown: (row: number, col: number) => void;
-  onMouseEnter: (row: number, col: number) => void;
   isStencil?: boolean;
 }
 
@@ -19,18 +17,9 @@ const Peg: React.FC<PegProps> = ({
   row,
   col,
   glowClass,
-  onMouseDown,
-  onMouseEnter,
   isStencil = false
 }) => {
-  const handleMouseDown = () => {
-    onMouseDown(row, col);
-  };
-
-  const handleMouseEnter = () => {
-    onMouseEnter(row, col);
-  };
-  
+  // Pointer input is handled by the board; data-* lets it find this peg.
   return (
     <div 
       className={cn(
@@ -42,10 +31,11 @@ const Peg: React.FC<PegProps> = ({
       style={{ 
         backgroundColor: isActive ? color : undefined,
       }}
-      onMouseDown={handleMouseDown}
-      onMouseEnter={handleMouseEnter}
+      data-peg=""
+      data-row={row}
+      data-col={col}
     />
   );
 };
 
-export default Peg;
+export default React.memo(Peg);

@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
-import { Brush, TextCursor, Undo, FilePlus, Download, Expand, Minimize2 } from 'lucide-react';
+import { Brush, Eraser, TextCursor, Undo, FilePlus, Download, Expand, Minimize2 } from 'lucide-react';
 import { TOOLS } from '@/lib/constants';
 
 interface ToolBarProps {
@@ -64,6 +64,20 @@ const ToolBar: React.FC<ToolBarProps> = ({ activeTool, onToolChange, onTextSubmi
         title="Paint Tool"
       >
         <Brush className="h-5 w-5" />
+      </Button>
+
+      <Button
+        size="icon"
+        className={cn(
+          "transition-all rounded-md",
+          activeTool === TOOLS.ERASER
+            ? "bg-blue-600 text-white hover:bg-blue-700"
+            : "bg-gray-700 text-gray-400 hover:bg-gray-600"
+        )}
+        onClick={() => onToolChange(TOOLS.ERASER)}
+        title="Eraser Tool"
+      >
+        <Eraser className="h-5 w-5" />
       </Button>
       
       <Dialog open={open} onOpenChange={setOpen}>
