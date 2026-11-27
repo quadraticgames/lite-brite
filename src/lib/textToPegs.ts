@@ -249,75 +249,83 @@ interface PegChange {
   color: string;
 }
 
-export function textToPegPattern(
-  text: string,
-  selectedColor: string,
-  startRow: number = 2, // Start row (from top)
-  startCol: number = 2  // Start column (from left)
-): PegChange[] {
+const SPACE_WIDTH = 3; // Width of a space (and of any character we have no pattern for)
+const SIDE_MARGIN = 1; // Keep at least one empty column at each edge
+const MAX_LINE_WIDTH = GRID_COLS - SIDE_MARGIN * 2;
+const MAX_LINES = Math.floor((GRID_ROWS + 1) / LINE_HEIGHT);
+
+const glyphWidth = (char: string): number => {
+  const pattern = charPatterns[char];
+  if (!pattern) return SPACE_WIDTH;
+  return pattern.reduce((maxWidth, row) => Math.max(maxWidth, row.length), 0);
+};
+
+// Width in pegs of a run of characters, including the gaps between them
+const runWidth = (chars: string[]): number =>
+  chars.length === 0
+    ? 0
+    : chars.reduce((sum, ch) => sum + glyphWidth(ch), 0) + CHAR_SPACING_X * (chars.length - 1);
+
+// Word-wrap the text into lines that fit the board. Words only break
+// mid-word when a single word is wider than the whole board.
+function layoutLines(text: string): string[][] {
+  const lines: string[][] = [];
+  let line: string[] = [];
+
+  const words = text.toUpperCase().split(/\s+/).filter(Boolean);
+  for (const word of words) {
+    let chars = [...word];
+    const candidate = line.length ? [...line, ' ', ...chars] : chars;
+    if (runWidth(candidate) <= MAX_LINE_WIDTH) {
+      line = candidate;
+      continue;
+    }
+    if (line.length) {
+      lines.push(line);
+      line = [];
+    }
+    // Break an over-long word across lines
+    while (runWidth(chars) > MAX_LINE_WIDTH) {
+      let n = chars.length;
+      while (n > 1 && runWidth(chars.slice(0, n)) > MAX_LINE_WIDTH) n--;
+      lines.push(chars.slice(0, n));
+      chars = chars.slice(n);
+    }
+    line = chars;
+  }
+  if (line.length) lines.push(line);
+  return lines.slice(0, MAX_LINES);
+}
+
+// Turn text into peg changes, centered horizontally (per line) and
+// vertically on the board.
+export function textToPegPattern(text: string, selectedColor: string): PegChange[] {
   const pegChanges: PegChange[] = [];
-  let currentX = startCol;
-  let currentY = startRow;
+  const lines = layoutLines(text);
+  if (lines.length === 0) return pegChanges;
 
-  // Convert text to uppercase to match patterns
-  const upperText = text.toUpperCase();
+  const blockHeight = lines.length * CHAR_HEIGHT + (lines.length - 1) * (LINE_HEIGHT - CHAR_HEIGHT);
+  let currentY = Math.floor((GRID_ROWS - blockHeight) / 2);
 
-  for (const char of upperText) {
-    const pattern = charPatterns[char];
-    if (!pattern) {
-      // If character not found (like space), just advance horizontal position
-      // Use a default width for space, e.g., 3 pegs
-      const spaceWidth = 3;
-      if (currentX + spaceWidth >= GRID_COLS) { // Check for wrap on space
-         currentY += LINE_HEIGHT;
-         currentX = startCol;
-         if (currentY >= GRID_ROWS - CHAR_HEIGHT) break; // Stop if next line won't fit
-      } else {
-         currentX += spaceWidth + CHAR_SPACING_X;
-      }
-      continue; // Skip to next character
-    }
-
-    const patternHeight = pattern.length; // Should typically be CHAR_HEIGHT
-    // Find max width of the current character pattern
-    const patternWidth = pattern.reduce((maxWidth, row) => Math.max(maxWidth, row.length), 0);
-
-    // --- Wrapping Logic --- 
-    if (currentX + patternWidth >= GRID_COLS) {
-      // Move to the next line
-      currentY += LINE_HEIGHT;
-      currentX = startCol;
-
-      // Check if the new line goes off the board vertically
-      if (currentY >= GRID_ROWS - CHAR_HEIGHT) {
-        // Not enough vertical space for the next line
-        break; // Stop processing the rest of the text
-      }
-    }
-    // --- End Wrapping Logic ---
-    
-    // Check if character placement itself goes off the board (even after potential wrap)
-    if (currentY >= GRID_ROWS - CHAR_HEIGHT) { 
-        break; // Stop if the character won't fit vertically
-    }
-
-    // Place the pegs for the current character
-    for (let r = 0; r < patternHeight; r++) {
-      for (let c = 0; c < pattern[r].length; c++) {
-        if (pattern[r][c]) {
-          const pegRow = currentY + r;
-          const pegCol = currentX + c;
-
-          // Final check to ensure peg is within grid bounds
-          if (pegRow >= 0 && pegRow < GRID_ROWS && pegCol >= 0 && pegCol < GRID_COLS) {
-            pegChanges.push({ row: pegRow, col: pegCol, color: selectedColor });
+  for (const line of lines) {
+    let currentX = Math.floor((GRID_COLS - runWidth(line)) / 2);
+    for (const char of line) {
+      const pattern = charPatterns[char];
+      if (pattern) {
+        for (let r = 0; r < pattern.length; r++) {
+          for (let c = 0; c < pattern[r].length; c++) {
+            if (!pattern[r][c]) continue;
+            const pegRow = currentY + r;
+            const pegCol = currentX + c;
+            if (pegRow >= 0 && pegRow < GRID_ROWS && pegCol >= 0 && pegCol < GRID_COLS) {
+              pegChanges.push({ row: pegRow, col: pegCol, color: selectedColor });
+            }
           }
         }
       }
+      currentX += glyphWidth(char) + CHAR_SPACING_X;
     }
-
-    // Advance horizontal position for the next character
-    currentX += patternWidth + CHAR_SPACING_X;
+    currentY += LINE_HEIGHT;
   }
 
   return pegChanges;

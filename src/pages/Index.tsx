@@ -68,7 +68,7 @@ const Index: React.FC = () => {
                     Brite-Lite is a digital version of the classic light-up peg toy. On the real one, you push colored plastic pegs into a black screen, switch on the light behind it, and your picture glows like a little neon sign. You can draw your own designs or follow a template that shows where each color goes. Here you click instead of push, and no pegs end up under the couch.
                   </p>
                   <p className="text-white">
-                    The original Lite-Brite came out in 1967 from Hasbro, and you can still buy one today. It has shown up in cartoons, in movies and on the popular television show <em>Stranger Things</em>. In 2022, a giant Lite-Brite board with more than 600,000 pegs set a Guinness World Record.
+                    The original Lite-Brite came out in 1967 from Hasbro, and you can still buy one today. It has shown up in cartoons, in movies and on the popular television show <em>Stranger Things</em>. In February 2013, a Lite-Brite mural in St. Paul, Minnesota, made with 596,897 pegs, set the Guinness World Record for the largest Lite-Brite picture.
                   </p>
                   <p className="text-white">
                     Want a blast from the past? <a href="https://youtu.be/fzGzu93yFKI?si=u4vn7oPyq3JeFv0U" target="_blank" rel="noopener noreferrer" className="text-blue-400 underline hover:text-blue-300 transition-colors">Watch a vintage Lite-Brite commercial from the 70s.</a> For me, at least, it's a real trip down memory lane.
