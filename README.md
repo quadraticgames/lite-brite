@@ -1,73 +1,95 @@
-# Welcome to your Lovable project
+# Brite-Lite!
 
-## Project info
+A light-peg art board you play in the browser. Pick a color, click or tap a peg to light it up, and drag to paint whole rows at once. Click a lit peg again to turn it off.
 
-**URL**: https://lovable.dev/projects/7616a73b-f049-453a-8dfb-6dc8035ef92f
+- **Play it:** [brite-lite.quadraticgames.com](https://brite-lite.quadraticgames.com)
+- **itch.io:** [quadraticgames.itch.io/brite-lite](https://quadraticgames.itch.io/brite-lite)
 
-## How can I edit this code?
+Brite-Lite is part of a series of games that revisit toys from the '70s and '80s. See also [HydroHoops '76](https://quadraticgames.itch.io/hydrohoops-76).
 
-There are several ways of editing your application.
+## Features
 
-**Use Lovable**
+- A 31 × 20 peg board with nine glowing colors and a custom color picker
+- Paint, erase and undo (one undo step per stroke)
+- A text tool that spells out words in pegs, centered on the board
+- Stencil guides: heart, spaceship, robot, house and sailboat
+- Export your picture as a PNG
+- Works with a mouse, touchscreen or pen
+- Scales to fit any window, including fullscreen and phones (colors and tools stack above and below the board in portrait)
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/7616a73b-f049-453a-8dfb-6dc8035ef92f) and start prompting.
+## Running locally
 
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Requires Node.js 18 or later.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Then open http://localhost:8080.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+The stencil creator at `/stencil-creator` (linked in the footer) only works when you run the app locally.
 
-**Use GitHub Codespaces**
+## Scripts
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the Vite dev server |
+| `npm run build` | Build the website into `dist/` |
+| `npm start` | Serve `dist/` with `server.js` (used by Railway) |
+| `npm run build:itch` | Build the itch.io version into `dist-itch/` |
+| `npm run lint` | Run ESLint |
 
-## What technologies are used for this project?
+## Deploying
 
-This project is built with:
+### Railway
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+The site deploys from `main` automatically. `railway.json` tells Railway to run `npm run build`, then `npm start`. `server.js` is a small static server with no dependencies. It serves `dist/`, caches the hashed assets, and sends unknown paths to `index.html` so client-side routes like `/stencil-creator` work when loaded directly.
 
-## How can I deploy this project?
+`package.json` pins npm with the `packageManager` field so Railway doesn't build with Bun because of the old `bun.lockb` file.
 
-Simply open [Lovable](https://lovable.dev/projects/7616a73b-f049-453a-8dfb-6dc8035ef92f) and click on Share -> Publish.
+### itch.io
 
-## Can I connect a custom domain to my Lovable project?
+itch.io serves HTML games from a subfolder inside an iframe, so the itch.io build is a little different:
 
-Yes, you can!
+- It uses relative asset paths (`base: "./"` in `vite.config.ts`).
+- It uses hash routing instead of URL paths.
+- It hides the stencil creator link.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+To publish an update:
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+1. Run `npm run build:itch`.
+2. Zip the **contents** of `dist-itch/`, so `index.html` is at the top level of the zip.
+3. On the itch.io edit page, replace the old upload with the new zip and tick "This file will be played in the browser."
+
+The itch.io page uses "Click to launch in fullscreen" for its embed.
+
+## Project structure
+
+```
+src/
+  pages/Index.tsx               Page layout, title and About dialog
+  components/
+    LiteBriteBoard.tsx          Board state, pointer input, undo, export
+    Peg.tsx                     A single peg
+    ColorPalette.tsx            Preset colors and the custom color picker
+    ToolBar.tsx                 Paint, erase, text, undo, clear, export
+    StencilSelector.tsx         Stencil buttons
+    FitToScreen.tsx             Scales the app to fit the window
+    FullscreenButton.tsx        Top-right fullscreen toggle
+    StencilCreator.tsx          Local-only stencil editor
+  lib/
+    constants.ts                Colors, board size, tools and stencil patterns
+    textToPegs.ts               Peg letter shapes and centered text layout
+public/                         Sounds, icons and the link-preview image
+server.js                       Static server for Railway
+railway.json                    Railway build and deploy settings
+```
+
+## Built with
+
+React, TypeScript, Vite, Tailwind CSS and shadcn/ui.
+
+## About
+
+Brite-Lite! is an independent fan project by [Quadratic Games](https://quadraticgames.com). It is not affiliated with or endorsed by Hasbro, which owns the Lite-Brite trademark.
