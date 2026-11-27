@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button"
 import Footer from '@/components/Footer';
 
 const Index: React.FC = () => {
-  const title = "Bright Light!";
+  const title = "Brite-Lite!";
   // Filter out black color for title animation
   const nonBlackColors = PEG_COLORS.filter(color => color.name !== 'black');
 
@@ -56,24 +56,24 @@ const Index: React.FC = () => {
             Click or tap a peg to light it up, and click a lit peg again to turn it off. Hold and drag to paint lots of pegs at once! Use the text tool to easily generate glowing text!{' '}
             <Dialog>
               <DialogTrigger asChild>
-                <span className="text-blue-400 underline cursor-pointer hover:text-blue-300 transition-colors">Click here to learn more about Bright Light!</span>
+                <span className="text-blue-400 underline cursor-pointer hover:text-blue-300 transition-colors">Click here to learn more about Brite-Lite!</span>
               </DialogTrigger>
               <DialogContent className="sm:max-w-[525px] bg-gray-800 border-gray-700 text-gray-200">
                 <DialogHeader>
-                  <DialogTitle className="text-xl text-white">What is Bright Light?</DialogTitle>
+                  <DialogTitle className="text-xl text-white">What is Brite-Lite?</DialogTitle>
                 </DialogHeader>
                 <DialogDescription className="mt-4 space-y-4 text-sm font-sans font-light">
                   <p className="text-white">
-                    Bright Light is a digital take on the classic light-up peg toy, where you create glowing pictures using colorful plastic pegs. You press the pegs into a black screen, and when the light behind it turns on—boom!—your artwork lights up like a mini neon sign. You can make your own designs or use templates that show you where to put each color. It’s like painting with light, and the results are always awesome!
+                    Brite-Lite is a digital take on the classic light-up peg toy, where you create glowing pictures using colorful plastic pegs. You press the pegs into a black screen, and when the light behind it turns on—boom!—your artwork lights up like a mini neon sign. You can make your own designs or use templates that show you where to put each color. It’s like painting with light, and the results are always awesome!
                   </p>
                   <p className="text-white">
-                    Here’s a fun fact: Lite-Brite was first released way back in 1967 by Hasbro, and it’s still going strong today! It’s been in cartoons, movies, and even on Stranger Things. In fact, a giant Lite-Brite board was built in 2022 that set a Guinness World Record with over 600,000 pegs! So, whether you’re making a glowing unicorn, rocket ship, or pixelated emoji, Bright Light makes your imagination shine bright.
+                    Here’s a fun fact: Lite-Brite was first released way back in 1967 by Hasbro, and it’s still going strong today! It’s been in cartoons, movies, and even on Stranger Things. In fact, a giant Lite-Brite board was built in 2022 that set a Guinness World Record with over 600,000 pegs! So, whether you’re making a glowing unicorn, rocket ship, or pixelated emoji, Brite-Lite makes your imagination shine bright.
                   </p>
                   <p className="text-white">
                     Want a blast from the past? <a href="https://youtu.be/fzGzu93yFKI?si=u4vn7oPyq3JeFv0U" target="_blank" rel="noopener noreferrer" className="text-blue-400 underline hover:text-blue-300 transition-colors">Check out this vintage Lite-Brite commercial from the 70s!</a> It's a real trip down memory lane - well, for me at least!
                   </p>
                   <p className="text-gray-400 text-xs">
-                    Bright Light is an independent fan project by Quadratic Games. It is not affiliated with or endorsed by Hasbro, which owns the Lite-Brite trademark.
+                    Brite-Lite is an independent fan project by Quadratic Games. It is not affiliated with or endorsed by Hasbro, which owns the Lite-Brite trademark.
                   </p>
                 </DialogDescription>
                 <DialogFooter className="mt-6">

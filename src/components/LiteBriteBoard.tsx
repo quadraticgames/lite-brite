@@ -247,7 +247,7 @@ const LiteBriteBoard: React.FC<LiteBriteBoardProps> = () => {
         backgroundColor: '#000000' // Explicitly set background for transparency issues
       });
       const link = document.createElement('a');
-      link.download = 'bright-light-creation.png';
+      link.download = 'brite-lite-creation.png';
       link.href = dataUrl;
       link.click();
       toast.success("Exported as PNG!");
